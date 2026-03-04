@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grillies — Grilled. Simple. Good.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --flame: #E85D04;
+    --char: #1A1A18;
+    --cream: #FAF6EF;
+    --smoke: #8A8680;
+    --leaf: #4A7C59;
+    --gold: #C9A84C;
+    --light-smoke: #F0EBE3;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--char);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(26,26,24,0.95);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--flame); letter-spacing: 3px; text-decoration: none; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; transition: opacity 0.2s, color 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--flame); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--char);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0; left: 50%;
+    background: radial-gradient(ellipse at 70% 50%, rgba(232,93,4,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--flame); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--flame); }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 9rem);
+    line-height: 0.9;
+    color: var(--cream);
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+  }
+  .hero-title .accent { color: var(--flame); }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--smoke);
+    margin-bottom: 2.5rem;
+    margin-top: 0.5rem;
+  }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8; color: rgba(250,246,239,0.65);
+    max-width: 480px; margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--flame); color: white;
+    padding: 1rem 2.2rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .hero-cta:hover { background: #c94e00; transform: translateY(-2px); }
+  .hero-cta-ghost {
+    display: inline-flex; align-items: center; gap: 1rem;
+    border: 1px solid rgba(250,246,239,0.25); color: var(--cream);
+    padding: 1rem 2.2rem; margin-left: 1rem;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .hero-cta-ghost:hover { border-color: var(--flame); color: var(--flame); transform: translateY(-2px); }
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem;
+  }
+  .hero-mascot-wrap {
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(232,93,4,0.25), rgba(26,26,24,0.8));
+    border: 1px solid rgba(232,93,4,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--flame); letter-spacing: 1px;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--smoke); }
+
+  /* SECTION BASE */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--flame); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--flame); }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 1px; line-height: 1; margin-bottom: 1.5rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .about-story p {
+    font-size: 1.05rem; line-height: 1.9; color: #3a3a38; margin-bottom: 1.2rem;
+  }
+  .about-story .pull-quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.5rem; line-height: 1.5;
+    border-left: 3px solid var(--flame); padding-left: 1.5rem;
+    color: var(--char); margin: 2.5rem 0;
+  }
+  .about-pillars { display: flex; flex-direction: column; gap: 0; }
+  .pillar {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--light-smoke);
+  }
+  .pillar:first-child { border-top: 1px solid var(--light-smoke); }
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    letter-spacing: 2px; color: var(--flame); margin-bottom: 0.5rem;
+  }
+  .pillar p { font-size: 0.92rem; line-height: 1.7; color: var(--smoke); }
+
+  /* WHAT WE DO */
+  .what-we-do { background: var(--char); color: var(--cream); }
+  .what-we-do h2 { color: var(--cream); }
+  .operations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4rem; }
+  .op-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .op-card:hover { background: rgba(232,93,4,0.08); }
+  .op-card::before {
+    content: attr(data-num);
+    position: absolute; top: -0.5rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5rem;
+    color: rgba(255,255,255,0.04); pointer-events: none;
+  }
+  .op-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .op-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: 1px; color: var(--flame); margin-bottom: 0.8rem;
+  }
+  .op-text { font-size: 0.9rem; line-height: 1.7; color: rgba(250,246,239,0.6); }
+  .op-meta { margin-top: 1.2rem; }
+  .op-tag {
+    display: inline-block; padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(232,93,4,0.4); color: var(--flame);
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-right: 0.5rem; margin-top: 0.4rem;
+  }
+
+  /* GROWTH STRATEGY */
+  .growth { background: var(--cream); }
+  .financials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0; }
+  .fin-card {
+    padding: 2rem;
+    border: 1px solid var(--light-smoke);
+    background: white;
+  }
+  .fin-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--smoke); margin-bottom: 0.5rem; }
+  .fin-value { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--char); }
+  .fin-note { font-size: 0.8rem; color: var(--smoke); margin-top: 0.3rem; }
+  .strategy-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .tool-card {
+    padding: 2.5rem;
+    background: var(--char);
+    color: var(--cream);
+  }
+  .tool-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem;
+    letter-spacing: 1px; color: var(--flame); margin-bottom: 1.2rem;
+  }
+  .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .tool-item { font-size: 0.85rem; line-height: 1.6; color: rgba(250,246,239,0.7); }
+  .tool-item strong { display: block; color: var(--cream); margin-bottom: 0.2rem; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--light-smoke); }
+  .menu-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .menu-cat {
+    background: white;
+    overflow: hidden;
+  }
+  .menu-cat-header {
+    padding: 2rem 2rem 1rem;
+    border-bottom: 2px solid var(--flame);
+  }
+  .menu-cat-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+    letter-spacing: 2px; color: var(--char);
+  }
+  .menu-cat-subtitle { font-size: 0.8rem; color: var(--smoke); margin-top: 0.2rem; }
+  .menu-items { padding: 1.5rem 2rem; }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--light-smoke);
+    font-size: 0.92rem;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-name { color: var(--char); }
+  .menu-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--flame); }
+  .seven-ps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .p-card {
+    padding: 1.8rem;
+    background: white;
+    border-top: 3px solid var(--flame);
+  }
+  .p-letter {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem;
+    color: var(--flame); line-height: 1;
+  }
+  .p-name { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--smoke); margin-bottom: 0.8rem; }
+  .p-text { font-size: 0.87rem; line-height: 1.65; color: #4a4a48; }
+
+  /* TEAM */
+  .team { background: var(--char); color: var(--cream); }
+  .team h2 { color: var(--cream); }
+  .org-chart { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 4rem 0; }
+  .org-row { display: flex; gap: 2rem; justify-content: center; }
+  .org-node {
+    padding: 1.2rem 2rem;
+    border: 1px solid rgba(232,93,4,0.4);
+    text-align: center; min-width: 180px;
+    background: rgba(255,255,255,0.03);
+    position: relative;
+  }
+  .org-node.ceo { border-color: var(--flame); background: rgba(232,93,4,0.1); }
+  .org-connector {
+    width: 1px; height: 2rem;
+    background: rgba(232,93,4,0.4);
+    margin: 0 auto;
+  }
+  .org-horizontal {
+    display: flex; gap: 0; align-items: flex-start;
+    position: relative;
+  }
+  .org-horizontal::before {
+    content: '';
+    position: absolute; top: 0; left: 90px; right: 90px; height: 1px;
+    background: rgba(232,93,4,0.4);
+  }
+  .org-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .org-vert { width: 1px; height: 2rem; background: rgba(232,93,4,0.4); }
+  .org-role {
+    font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px; font-size: 0.9rem; color: var(--flame);
+  }
+  .org-name { font-size: 0.82rem; color: rgba(250,246,239,0.65); margin-top: 0.2rem; }
+  .leaders-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .leader-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+  }
+  .leader-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--flame);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white;
+    margin-bottom: 1.2rem;
+  }
+  .leader-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem;
+    letter-spacing: 1px; color: var(--cream); margin-bottom: 0.2rem;
+  }
+  .leader-role { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--flame); margin-bottom: 1rem; }
+  .leader-bio { font-size: 0.88rem; line-height: 1.7; color: rgba(250,246,239,0.6); }
+  .culture-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .culture-card {
+    padding: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .culture-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .culture-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 1px; color: var(--flame); margin-bottom: 0.6rem; }
+  .culture-text { font-size: 0.88rem; line-height: 1.65; color: rgba(250,246,239,0.55); }
+
+  /* CONTACT */
+  .contact {
+    background: var(--flame);
+    color: white;
+    text-align: center;
+    padding: 7rem 4rem;
+  }
+  .contact h2 { color: white; }
+  .contact .section-label { color: rgba(255,255,255,0.7); justify-content: center; }
+  .contact .section-label::before { background: rgba(255,255,255,0.5); }
+  .contact-subtitle {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.3rem; color: rgba(255,255,255,0.8); margin-bottom: 3rem; margin-top: 0.5rem;
+  }
+  .contact-info { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .contact-item { text-align: center; }
+  .contact-item-label { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 0.4rem; }
+  .contact-item-value { font-size: 1.05rem; font-weight: 500; }
+  .contact-cta {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: white; color: var(--flame);
+    padding: 1rem 2.5rem;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .contact-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+
+  /* FOOTER */
+  footer {
+    background: #111110;
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: rgba(250,246,239,0.35);
+    font-size: 0.8rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: var(--flame); letter-spacing: 3px; }
+  .footer-social { display: flex; gap: 2rem; }
+  .footer-social a { color: rgba(250,246,239,0.4); text-decoration: none; letter-spacing: 1.5px; text-transform: uppercase; font-size: 0.72rem; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--flame); }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* DIVIDER */
+  .flame-divider {
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 2rem 0;
+    opacity: 0.4;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-visual { display: none; }
+    .about-grid, .strategy-tools, .menu-categories, .leaders-grid, .culture-grid,
+    .operations-grid, .seven-ps, .financials-grid { grid-template-columns: 1fr; }
+    .hero-desc { max-width: 100%; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">GRILLIES</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#operations">Operations</a></li>
+    <li><a href="#growth">Growth</a></li>
+    <li><a href="#portfolio">Menu</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Birmingham, Alabama · Est. 2025</div>
+    <h1 class="hero-title">
+      GRILL<span class="accent">IES</span>
+    </h1>
+    <p class="hero-tagline">Grilled. Simple. Good.</p>
+    <p class="hero-desc">The fast-food experience you know—reimagined around grilled chicken, clean ingredients, and transparent pricing. No guilt. No gimmicks. No tips.</p>
+    <div>
+      <a class="hero-cta" href="#portfolio">See Our Menu</a>
+      <a class="hero-cta-ghost" href="#growth">Investor Relations</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-mascot-wrap">🐔</div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Protein</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Sauces</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Hidden Fees</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="about" id="about">
+  <div class="about-grid fade-in">
+    <div class="about-story">
+      <div class="section-label">About Us</div>
+      <h2>WHY WE STARTED GRILLIES</h2>
+      <p>It started with a simple frustration: why is it so hard to eat well on the go? As Gen Z consumers ourselves, we watched our generation grow more health-conscious after the COVID-19 pandemic—more intentional about food, more aware of what's actually going into their bodies, and more exhausted by menus with 200 options.</p>
+      <div class="pull-quote">"We want to be the McDonald's of healthy food—but actually healthy."</div>
+      <p>We saw a real gap. Chipotle is expensive and heavy. Taziki's and Cava feel premium and slow. KFC, Chick-fil-A, and McDonald's are fast but fried. Nobody owned the intersection of <em>fast</em>, <em>affordable</em>, and genuinely <em>grilled</em>.</p>
+      <p>So we built Grillies. One protein—grilled chicken. Clean sides. A wide selection of sauces to make it yours. A dining experience so simple and transparent that you'll come back out of habit, not obligation.</p>
+
+      <div style="margin-top:3rem;">
+        <div class="section-label">Our Vision</div>
+        <p style="font-size:1.05rem; color: var(--char);">To become the Southeast's most trusted quick-service restaurant brand by proving that fast food and health are not mutually exclusive.</p>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div class="section-label">Our Mission</div>
+        <p style="font-size:1.05rem; color: var(--char);">Deliver grilled chicken meals that are fast, affordable, and genuinely good for you—with zero confusion, zero guilt, and zero hidden costs.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label" style="margin-top: 4.2rem;">Our Pillars</div>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-title">🔥 Radical Transparency</div>
+          <p>Consistent pricing. Full nutritional disclosure. No tips. No gimmick add-ons. You always know exactly what you're getting and exactly what you're paying.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">🥗 Simplicity as a Feature</div>
+          <p>A short menu isn't laziness—it's a decision. Less decision fatigue for the customer, less waste in operations, and stronger brand identity.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">🤝 Speed Without Sacrifice</div>
+          <p>Quick-service efficiency paired with real ingredients. You don't have to choose between getting lunch fast and eating something that won't make you feel terrible.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">🌿 Community-Rooted Growth</div>
+          <p>Starting in Birmingham—built for the South. Suburban gyms, school corridors, and busy family commutes. We grow where we're actually needed.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">💼 Fair Compensation, Always</div>
+          <p>We believe it's our responsibility to pay our people well—not our customers'. No tip screens. No guilt. Our staff earns a living wage, period.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
+        <div class="section-label">10-Year Objectives</div>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-title">Year 1–3 · Establish</div>
+            <p>Launch first brick-and-mortar location in Birmingham with drive-through. Validate the model, build local brand loyalty, and hit operational break-even.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">Year 3–6 · Expand</div>
+            <p>Scale to 5–10 locations across the Southeast corridor. Introduce mobile ordering, loyalty tracking, and catering services.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">Year 6–10 · Nationalize</div>
+            <p>Enter national markets via franchise partnerships. Become a recognized name in healthy quick-service with 50+ locations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="what-we-do" id="operations">
+  <div class="fade-in">
+    <div class="section-label">What We Do</div>
+    <h2>OPERATIONS AT A GLANCE</h2>
+    <p style="color: rgba(250,246,239,0.55); max-width: 600px; font-size:1rem; line-height:1.8;">A lean, efficient startup built to scale. Here's how Grillies operates in its first three years.</p>
+
+    <div class="operations-grid">
+      <div class="op-card" data-num="01">
+        <div class="op-icon">📍</div>
+        <div class="op-title">Geographical Coverage</div>
+        <p class="op-text">Launching in Birmingham, Alabama—targeting suburban corridors near gyms, parks, and schools. Future plans extend across the Southeast U.S., then nationally through franchise.</p>
+        <div class="op-meta">
+          <span class="op-tag">Birmingham, AL</span>
+          <span class="op-tag">Southeast Expansion</span>
+        </div>
+      </div>
+
+      <div class="op-card" data-num="02">
+        <div class="op-icon">🏗️</div>
+        <div class="op-title">Scale & Structure</div>
+        <p class="op-text">Year 1: 8–12 employees (2 managers, 6–8 crew, 1–2 part-time). Single brick-and-mortar location with drive-through window. ~1,200–1,500 sq ft footprint using existing QSR infrastructure where available.</p>
+        <div class="op-meta">
+          <span class="op-tag">10 Employees</span>
+          <span class="op-tag">1 Location</span>
+        </div>
+      </div>
+
+      <div class="op-card" data-num="03">
+        <div class="op-icon">🤝</div>
+        <div class="op-title">Suppliers & Allies</div>
+        <p class="op-text">Bulk chicken sourcing through regional distributors (Sysco, US Foods) to drive down COGS. Local produce suppliers for vegetables. Sauce development with a private-label manufacturer. POS via Square or Toast.</p>
+        <div class="op-meta">
+          <span class="op-tag">Sysco / US Foods</span>
+          <span class="op-tag">Local Produce</span>
+        </div>
+      </div>
+
+      <div class="op-card" data-num="04">
+        <div class="op-icon">⭐</div>
+        <div class="op-title">Quality Guarantee</div>
+        <p class="op-text">Every piece of chicken is grilled to order, never fried. No preservatives. Full nutritional disclosure on every item. Temperature logs, supplier audits, and standardized prep SOPs enforce consistency across every location.</p>
+        <div class="op-meta">
+          <span class="op-tag">No Fryers</span>
+          <span class="op-tag">Transparent Nutrition</span>
+        </div>
+      </div>
+
+      <div class="op-card" data-num="05">
+        <div class="op-icon">📱</div>
+        <div class="op-title">Technology</div>
+        <p class="op-text">Digital ordering via app and third-party platforms (DoorDash, Uber Eats). Kitchen display systems (KDS) for accuracy and speed. Customer data analytics to track popular items, peak hours, and retention metrics.</p>
+        <div class="op-meta">
+          <span class="op-tag">Mobile App</span>
+          <span class="op-tag">KDS</span>
+          <span class="op-tag">Delivery Partners</span>
+        </div>
+      </div>
+
+      <div class="op-card" data-num="06">
+        <div class="op-icon">🍗</div>
+        <div class="op-title">How It's Made</div>
+        <p class="op-text">Chicken arrives fresh daily. Marinated in-house with standardized recipes. Grilled to order on commercial flat-top grills. Paired with pre-portioned vegetable sides and steamed/fried rice. Customer selects sauce at counter—Panda Express style.</p>
+        <div class="op-meta">
+          <span class="op-tag">Fresh Daily</span>
+          <span class="op-tag">Grilled to Order</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH STRATEGY -->
+<section class="growth" id="growth">
+  <div class="fade-in">
+    <div class="section-label">Growth Strategy / Investor Relations</div>
+    <h2>BUILT TO SCALE</h2>
+    <p style="max-width: 600px; color: var(--smoke); font-size:1rem; line-height:1.8;">Financial projections grounded in operational reality. Here's what we're targeting and why we're positioned to achieve it.</p>
+
+    <div class="financials-grid">
+      <div class="fin-card">
+        <div class="fin-label">Year 1 Revenue Target</div>
+        <div class="fin-value">$480K</div>
+        <div class="fin-note">~$1,300/day avg. ticket volume</div>
+      </div>
+      <div class="fin-card">
+        <div class="fin-label">Gross Margin (Target)</div>
+        <div class="fin-value">62%</div>
+        <div class="fin-note">Low COGS via bulk chicken sourcing</div>
+      </div>
+      <div class="fin-card">
+        <div class="fin-label">Avg. Ticket Size</div>
+        <div class="fin-value">$11.50</div>
+        <div class="fin-note">Competitive vs. Chipotle ($14–$16)</div>
+      </div>
+      <div class="fin-card">
+        <div class="fin-label">Break-Even Timeline</div>
+        <div class="fin-value">18 Mo.</div>
+        <div class="fin-note">Lean startup structure, low overhead</div>
+      </div>
+    </div>
+
+    <div class="strategy-tools">
+      <!-- SWOT -->
+      <div class="tool-card">
+        <div class="tool-title">SWOT Analysis</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Strengths</strong>Simple menu, low COGS from single protein focus, strong health positioning, no-tip model builds trust.</div>
+          <div class="tool-item"><strong>Weaknesses</strong>Brand new entrant, limited menu may reduce visit occasions, small startup capital.</div>
+          <div class="tool-item"><strong>Opportunities</strong>Post-COVID health trend, Gen Z's growing demand for clean food, underserved quick-service health gap in Birmingham.</div>
+          <div class="tool-item"><strong>Threats</strong>Competition from Chipotle/Cava, chicken supply price volatility, potential lease/real estate challenges.</div>
+        </div>
+      </div>
+
+      <!-- PESTEL -->
+      <div class="tool-card">
+        <div class="tool-title">PESTEL Analysis</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Political</strong>Food safety regulations, Alabama health codes, minimum wage legislation.</div>
+          <div class="tool-item"><strong>Economic</strong>Inflation impacts COGS; value-focused positioning insulates against downturns.</div>
+          <div class="tool-item"><strong>Social</strong>Health consciousness trend accelerating—especially Gen Z & Millennial cohorts.</div>
+          <div class="tool-item"><strong>Tech</strong>Mobile ordering, delivery apps, and KDS enable lean operations.</div>
+          <div class="tool-item"><strong>Environmental</strong>Sourcing from sustainable suppliers adds brand equity.</div>
+          <div class="tool-item"><strong>Legal</strong>Employment law, tip regulations, ADA compliance, food labeling requirements.</div>
+        </div>
+      </div>
+
+      <!-- Porter's Five Forces -->
+      <div class="tool-card">
+        <div class="tool-title">Porter's Five Forces</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Rivalry</strong>Moderate-high. Chipotle, Cava, and local QSRs compete, but none own affordable grilled chicken niche.</div>
+          <div class="tool-item"><strong>New Entrants</strong>Moderate threat. QSR entry barriers are moderate but brand loyalty is hard to build.</div>
+          <div class="tool-item"><strong>Substitutes</strong>High. Grocery meal kits, home cooking, and other QSRs are substitutes.</div>
+          <div class="tool-item"><strong>Buyer Power</strong>High. Customers have many choices—brand loyalty and value are critical.</div>
+          <div class="tool-item"><strong>Supplier Power</strong>Moderate. Chicken prices can fluctuate; bulk sourcing reduces dependency.</div>
+        </div>
+      </div>
+
+      <!-- VRIO -->
+      <div class="tool-card">
+        <div class="tool-title">VRIO Framework</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Valuable</strong>Single-protein focus creates operational efficiencies and a clear health identity customers trust.</div>
+          <div class="tool-item"><strong>Rare</strong>No-tip policy and radical price transparency are rare differentiators in QSR space.</div>
+          <div class="tool-item"><strong>Inimitable</strong>Culture of simplicity + brand mascot build emotional equity hard to replicate quickly.</div>
+          <div class="tool-item"><strong>Organized</strong>Lean team structure with strong SOPs ensures consistent quality at low overhead.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario Planning & CSF -->
+    <div class="strategy-tools" style="margin-top: 2rem;">
+      <div class="tool-card">
+        <div class="tool-title">Scenario Planning</div>
+        <p style="color: rgba(250,246,239,0.6); font-size:0.9rem; line-height:1.7; margin-bottom:1.2rem;">Three plausible paths for Grillies over the next 5 years:</p>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Best Case</strong>Health food trend accelerates, Birmingham location hits 120% of revenue target by month 18. Second location opens in Year 2. Franchise conversations begin Year 4.</div>
+          <div class="tool-item"><strong>Base Case</strong>Steady build. Break-even by month 18–20. Word-of-mouth drives retention. Second location by Year 3. Regional brand recognition by Year 5.</div>
+          <div class="tool-item"><strong>Downside Case</strong>Slower-than-expected adoption. Adjust: lean into catering events, increase social media spend, and trial a food truck pop-up to boost visibility without additional fixed costs.</div>
+          <div class="tool-item"><strong>Mitigation</strong>Maintain 6-month operational reserve. Partner with local gyms for B2B bulk orders. Keep menu lean to reduce waste exposure during slow periods.</div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div class="tool-title">Critical Success Factors</div>
+        <div class="tool-grid">
+          <div class="tool-item"><strong>Location Selection</strong>High-traffic suburban site near gym or school—capturing routine-based customers is non-negotiable in Year 1.</div>
+          <div class="tool-item"><strong>Operational Consistency</strong>Standardized grilling process and ingredient quality must be identical visit-to-visit. One bad experience breaks trust.</div>
+          <div class="tool-item"><strong>Brand Identity</strong>The mascot, color scheme, and "no guilt, no gimmicks" voice must be consistent across all touchpoints—social, in-store, packaging.</div>
+          <div class="tool-item"><strong>Social Media Velocity</strong>TikTok and Instagram are primary discovery channels for target demographic. Early viral content is a force multiplier.</div>
+          <div class="tool-item"><strong>Price Competitiveness</strong>Must stay under $13 average ticket while maintaining margins. Bulk sourcing agreements are critical to achieving this.</div>
+          <div class="tool-item"><strong>Employee Retention</strong>Paying above minimum wage + no-tip model should reduce turnover—consistency of staff = consistency of product.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem; padding:2.5rem; background: #f5f0e8; border-left: 4px solid var(--flame);">
+      <div class="section-label">Competitive Advantage</div>
+      <p style="font-size:1rem; line-height:1.8; color: var(--char);">Grillies' sustainable competitive advantage is its <strong>single-protein simplicity model</strong>. By grilling only chicken, we achieve bulk purchasing power, operational consistency, and a crystal-clear brand promise. Competitors either sacrifice speed for health (Cava, Taziki's) or sacrifice health for speed (Chick-fil-A, KFC). We operate at the intersection nobody has claimed: <em>fast, grilled, affordable, transparent</em>. The no-tip policy is a social contract—rare in QSR—that directly addresses the "Where's the Love?" trust deficit trend in modern dining.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / MENU -->
+<section class="portfolio" id="portfolio">
+  <div class="fade-in">
+    <div class="section-label">Our Portfolio</div>
+    <h2>THE MENU</h2>
+    <p style="color: var(--smoke); font-size:1rem; max-width:560px; line-height:1.8; margin-bottom:1rem;">One protein. Endless flavor. Simple by design—because you shouldn't need a flowchart to order a healthy meal.</p>
+    <p style="font-size:0.85rem; color:var(--flame); font-style:italic; margin-bottom:2rem;">Brand Motto: "Grill it. Feel it. Love it."</p>
+
+    <div class="menu-categories">
+      <div class="menu-cat">
+        <div class="menu-cat-header">
+          <div class="menu-cat-title">🍗 Chicken</div>
+          <div class="menu-cat-subtitle">All grilled. Never fried. Always fresh.</div>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item"><span class="menu-item-name">Grilled Tenders (3 pc)</span><span class="menu-item-price">$8.99</span></div>
+          <div class="menu-item"><span class="menu-item-name">Grilled Breast</span><span class="menu-item-price">$9.49</span></div>
+          <div class="menu-item"><span class="menu-item-name">Grilled Bites (kids + snack)</span><span class="menu-item-price">$6.99</span></div>
+          <div class="menu-item"><span class="menu-item-name">Double Tender Plate</span><span class="menu-item-price">$12.49</span></div>
+        </div>
+      </div>
+
+      <div class="menu-cat">
+        <div class="menu-cat-header">
+          <div class="menu-cat-title">🥗 Sides</div>
+          <div class="menu-cat-subtitle">Pick two. Keep it clean.</div>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item"><span class="menu-item-name">Steamed White Rice</span><span class="menu-item-price">$1.99</span></div>
+          <div class="menu-item"><span class="menu-item-name">Fried Rice</span><span class="menu-item-price">$2.49</span></div>
+          <div class="menu-item"><span class="menu-item-name">Seasonal Roasted Veg</span><span class="menu-item-price">$2.49</span></div>
+          <div class="menu-item"><span class="menu-item-name">Side Salad</span><span class="menu-item-price">$2.99</span></div>
+          <div class="menu-item"><span class="menu-item-name">Steamed Broccoli</span><span class="menu-item-price">$1.99</span></div>
+        </div>
+      </div>
+
+      <div class="menu-cat">
+        <div class="menu-cat-header">
+          <div class="menu-cat-title">🔥 Sauces</div>
+          <div class="menu-cat-subtitle">This is where the magic happens.</div>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item"><span class="menu-item-name">Classic Lemon Herb</span><span class="menu-item-price">Free</span></div>
+          <div class="menu-item"><span class="menu-item-name">Honey Garlic Glaze</span><span class="menu-item-price">Free</span></div>
+          <div class="menu-item"><span class="menu-item-name">Spicy Chili Lime</span><span class="menu-item-price">Free</span></div>
+          <div class="menu-item"><span class="menu-item-name">Smoky BBQ</span><span class="menu-item-price">Free</span></div>
+          <div class="menu-item"><span class="menu-item-name">Teriyaki</span><span class="menu-item-price">Free</span></div>
+          <div class="menu-item"><span class="menu-item-name">Buffalo Ranch</span><span class="menu-item-price">Free</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7Ps -->
+    <h2 style="margin-top:5rem; margin-bottom:0.5rem;">MARKETING 7Ps</h2>
+    <p style="color:var(--smoke); font-size:0.9rem; margin-bottom:0.5rem;">How we go to market.</p>
+    <div class="seven-ps">
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Product</div>
+        <p class="p-text">Grilled chicken in three formats—tenders, breast, bites—paired with vegetable and rice sides. One protein. One process. Maximum consistency.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Price</div>
+        <p class="p-text">$7–$13 average ticket. Transparent menu board pricing. No hidden fees, no tip requests, no surge pricing.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Place</div>
+        <p class="p-text">Drive-through + small dine-in in Birmingham, AL. Delivery via DoorDash and Uber Eats. Future: catering & mobile app ordering.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Promotion</div>
+        <p class="p-text">TikTok + Instagram as primary discovery. Local billboards. Word-of-mouth via trust-based brand. Gym partnerships for sampling events.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">People</div>
+        <p class="p-text">10 employees, Year 1. Living wages, no tip dependence. Training programs focused on speed, warmth, and product knowledge.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Process</div>
+        <p class="p-text">Panda Express-style counter service. Customers pick protein → sides → sauce. Order-to-hand in under 4 minutes. Kitchen display systems for accuracy.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-letter">P</div>
+        <div class="p-name">Physical Evidence</div>
+        <p class="p-text">Clean, modern interior with orange and charcoal brand colors. Branded packaging. Mascot signage. Nutritional info displayed prominently at every station.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem; padding:2.5rem; background:white; border-top: 3px solid var(--leaf);">
+      <div class="section-label" style="color:var(--leaf);">Social & Environmental Impact</div>
+      <p style="font-size:1rem; line-height:1.8; color: var(--char);">Grillies sources from suppliers with documented animal welfare standards. We target a 15% reduction in food waste versus industry average through our simplified menu model. Environmentally, we use recyclable packaging from launch. Long-term, we explore carbon-offset partnerships as we scale. Socially, our no-tip, living-wage model redistributes value back to frontline workers rather than passing costs onto customers.</p>
+    </div>
+
+    <div style="margin-top:2rem; padding:2.5rem; background:white; border-top: 3px solid var(--gold);">
+      <div class="section-label" style="color:var(--gold);">Social Media Channels</div>
+      <p style="font-size:0.95rem; line-height:1.8; color: var(--char);">
+        <strong>@GrilliesEats</strong> on Instagram — behind-the-scenes grilling content, new sauce reveals, customer testimonials.<br/>
+        <strong>@GrilliesEats</strong> on TikTok — viral "Grill vs Fried" challenges, mascot content, and local Birmingham community features.<br/>
+        <strong>GrilliesEats</strong> on Facebook — family-oriented content, promotions, and catering inquiries.<br/>
+        <em>Note: Accounts are reserved. Follow for launch day announcement.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- OUR TEAM -->
+<section class="team" id="team">
+  <div class="fade-in">
+    <div class="section-label">Our Team</div>
+    <h2>THE PEOPLE BEHIND THE GRILL</h2>
+
+    <!-- Organigram -->
+    <div style="margin-top:1rem; margin-bottom:0.5rem;">
+      <div class="section-label">Organizational Chart · Year 1</div>
+    </div>
+    <div class="org-chart">
+      <div class="org-row">
+        <div class="org-node ceo">
+          <div class="org-role">Founder / CEO</div>
+          <div class="org-name">Jameson Hollis</div>
+        </div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-horizontal" style="width:700px; justify-content:center; gap:0;">
+        <div class="org-col">
+          <div class="org-vert"></div>
+          <div class="org-node">
+            <div class="org-role">Operations Manager</div>
+            <div class="org-name">Gerry York</div>
+          </div>
+        </div>
+        <div class="org-col">
+          <div class="org-vert"></div>
+          <div class="org-node">
+            <div class="org-role">Marketing & Brand</div>
+            <div class="org-name">Tyler Eads</div>
+          </div>
+        </div>
+        <div class="org-col">
+          <div class="org-vert"></div>
+          <div class="org-node">
+            <div class="org-role">Finance & Admin</div>
+            <div class="org-name">Shared / Outsourced</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+        <div class="org-node" style="min-width:140px;">
+          <div class="org-role">Kitchen Lead</div>
+          <div class="org-name">To Be Hired</div>
+        </div>
+        <div class="org-node" style="min-width:140px;">
+          <div class="org-role">Front-of-House Lead</div>
+          <div class="org-name">To Be Hired</div>
+        </div>
+        <div class="org-node" style="min-width:140px;">
+          <div class="org-role">Crew Members (6)</div>
+          <div class="org-name">To Be Hired</div>
+        </div>
+        <div class="org-node" style="min-width:140px;">
+          <div class="org-role">PT / Event Staff (2)</div>
+          <div class="org-name">To Be Hired</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaders -->
+    <div class="section-label" style="margin-top:4rem;">Leadership Profiles</div>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <div class="leader-avatar">JH</div>
+        <div class="leader-name">Jameson Hollis</div>
+        <div class="leader-role">Founder & CEO</div>
+        <p class="leader-bio">Visionary behind the Grillies concept. Jameson's background in business strategy and his firsthand observation of Southern fast-food culture drove the idea for a health-forward QSR rooted in simplicity. His leadership style prioritizes transparency, community trust, and relentless focus on product quality. Deeply familiar with the Birmingham market and the Foosackly's drive-through model that informs Grillies' format.</p>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">GY</div>
+        <div class="leader-name">Gerry York</div>
+        <div class="leader-role">Operations Manager</div>
+        <p class="leader-bio">Gerry brings operational rigor to Grillies' daily execution. Responsible for supply chain relationships, kitchen SOPs, and quality assurance processes. His focus on lean operations and consistency ensures that every piece of chicken grilled meets the brand standard—whether it's Day 1 or Day 500. Passionate about building fair, efficient workplaces for frontline staff.</p>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">TE</div>
+        <div class="leader-name">Tyler Eads</div>
+        <div class="leader-role">Marketing & Brand</div>
+        <p class="leader-bio">Tyler leads Grillies' voice, visual identity, and customer engagement strategy. Architect of the brand mascot concept and the "buff-but-friendly" chicken character designed to appeal to both adults and kids. Tyler owns the TikTok and Instagram strategy, understands Gen Z content culture deeply, and is building the emotional bridge between Grillies' values and its community.</p>
+      </div>
+    </div>
+
+    <!-- Culture -->
+    <div class="section-label" style="margin-top:4rem;">Workplace Culture</div>
+    <p style="color: rgba(250,246,239,0.55); font-size:0.95rem; max-width:600px; line-height:1.8; margin-bottom:2rem;">We're building the kind of place we'd want to work. Simple, respectful, and proud of what we make.</p>
+    <div class="culture-grid">
+      <div class="culture-card">
+        <div class="culture-icon">💰</div>
+        <div class="culture-title">Living Wages, Always</div>
+        <p class="culture-text">Every Grillies crew member earns above the minimum wage. We don't believe in making our employees dependent on customer generosity. That's our responsibility.</p>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🎯</div>
+        <div class="culture-title">Clarity Over Complexity</div>
+        <p class="culture-text">Just like the menu, our workplace is simple. Clear roles, clear expectations, clear feedback. No unnecessary hierarchy or office politics.</p>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">📈</div>
+        <div class="culture-title">Grow With Us</div>
+        <p class="culture-text">We promote from within. Crew leads become managers. Managers become area supervisors as we expand. If you grow Grillies, Grillies grows you.</p>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🤜</div>
+        <div class="culture-title">Team-First Mentality</div>
+        <p class="culture-text">Every shift is a team effort. Cross-training ensures everyone understands the full operation. We celebrate wins together and solve problems together.</p>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🌱</div>
+        <div class="culture-title">Health-Forward Internally Too</div>
+        <p class="culture-text">Staff meals are provided. We believe the people making healthy food should have access to it. Every employee eats free during their shift.</p>
+      </div>
+      <div class="culture-card">
+        <div class="culture-icon">🗣️</div>
+        <div class="culture-title">Open Feedback Culture</div>
+        <p class="culture-text">Monthly team check-ins where crew input shapes operations. The best ideas often come from the person on the grill, not the corner office.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="contact" id="contact">
+  <div class="fade-in">
+    <div class="section-label">Get In Touch</div>
+    <h2>LET'S TALK</h2>
+    <p class="contact-subtitle">Investors, partners, franchise inquiries, or just hungry? We want to hear from you.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-item-label">Location</div>
+        <div class="contact-item-value">Birmingham, Alabama</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value">hello@grillieseats.com</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Instagram</div>
+        <div class="contact-item-value">@GrilliesEats</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">TikTok</div>
+        <div class="contact-item-value">@GrilliesEats</div>
+      </div>
+    </div>
+    <a class="contact-cta" href="mailto:hello@grillieseats.com">Contact the Team →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GRILLIES</div>
+  <div>© 2025 Grillies. Birmingham, AL. All rights reserved.</div>
+  <div class="footer-social">
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
